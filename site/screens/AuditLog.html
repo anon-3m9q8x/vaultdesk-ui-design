@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>VaultDesk 操作履歴</title>
+<style>
+body{margin:0}
+a{color:#355A80}a:hover{color:#172435}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #F8FAFC; color: #172435; font-family: 'Segoe UI','Noto Sans JP','Yu Gothic UI',system-ui,sans-serif; font-size: 13px; line-height: 1.4">
+<header style="height: 40px; flex-shrink: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D5DEE8; background: #FFFFFF">
+<span style="font-weight: 600">VaultDesk</span>
+<div style="display: flex; align-items: center; gap: 20px">
+<span style="color: #566475">自動ロックまで 00:60</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.2em; color: #566475">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"></circle><path d="M4 12L12 4"></path></svg>
+OFFLINE</span>
+</div>
+</header>
+<div style="flex-grow: 1; display: flex; min-height: 0">
+<nav aria-label="ワークスペース" style="width: 240px; flex-shrink: 0; box-sizing: border-box; padding: 16px; background: #EAF0F6; border-right: 1px solid #D5DEE8; display: flex; flex-direction: column; gap: 24px">
+<button type="button" style="height: 32px; border: 1px solid #172435; border-radius: 6px; background: #172435; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">＋ 新規登録</button>
+<div style="display: flex; flex-direction: column">
+<a href="Main.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; border-radius: 6px; color: #172435; text-decoration: none"><span>すべて</span><span style="color: #566475">6</span></a>
+<a href="#fav" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">お気に入り</a>
+<a href="#pin" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">ピン留め</a>
+<a href="#recent" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">最近使用</a>
+<a href="Generator.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">診断</a>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="height: 28px; padding: 0 8px; display: flex; align-items: center; color: #566475">フォルダ</span>
+<a href="#f1" style="height: 32px; padding: 0 8px; display: flex; align-items: center; gap: 6px; color: #172435; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"></path></svg>サンプルフォルダA</a>
+<a href="#f2" style="height: 32px; padding: 0 8px 0 30px; display: flex; align-items: center; color: #172435; text-decoration: none">サブフォルダ1</a>
+<a href="#f3" style="height: 32px; padding: 0 8px; display: flex; align-items: center; gap: 6px; color: #172435; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"></path></svg>サンプルフォルダB</a>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; border-top: 1px solid #D5DEE8; padding-top: 8px">
+<a href="Trash.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">ゴミ箱</a>
+<a href="Backup.html" aria-current="page" style="height: 32px; padding: 0 8px; display: flex; align-items: center; border-radius: 6px; background: #FFFFFF; color: #172435; font-weight: 600; text-decoration: none">設定</a>
+<a href="Unlock.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; color: #172435; text-decoration: none"><span>今すぐロック</span><span style="color: #566475">Ctrl+L</span></a>
+</div>
+</nav>
+<main style="flex-grow: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px; background: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<nav aria-label="パンくず" style="display: flex; align-items: center; gap: 8px">
+<a href="Backup.html">設定</a>
+<span aria-hidden="true" style="color: #566475">/</span>
+<span aria-current="page" style="font-weight: 600">操作履歴</span>
+</nav>
+<p style="margin: 0; color: #566475">ログイン・追加・変更・削除を、機密値を含めずに暗号化して記録します</p>
+</div>
+<div style="display: flex; gap: 24px; border-bottom: 1px solid #D5DEE8">
+<a href="#all" aria-current="true" style="height: 36px; box-sizing: border-box; display: flex; align-items: center; color: #172435; font-weight: 600; text-decoration: none; border-bottom: 2px solid #355A80">すべて</a>
+<a href="#login" style="height: 36px; box-sizing: border-box; display: flex; align-items: center; color: #172435; text-decoration: none; border-bottom: 2px solid transparent">ログイン</a>
+<a href="#add" style="height: 36px; box-sizing: border-box; display: flex; align-items: center; color: #172435; text-decoration: none; border-bottom: 2px solid transparent">追加</a>
+<a href="#edit" style="height: 36px; box-sizing: border-box; display: flex; align-items: center; color: #172435; text-decoration: none; border-bottom: 2px solid transparent">変更</a>
+<a href="#delete" style="height: 36px; box-sizing: border-box; display: flex; align-items: center; color: #172435; text-decoration: none; border-bottom: 2px solid transparent">削除</a>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead>
+<tr style="height: 36px; color: #566475; text-align: left">
+<th scope="col" style="width: 56px; padding: 0 8px 0 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">番号</th>
+<th scope="col" style="width: 200px; padding: 0 8px; font-weight: 400; border-bottom: 1px solid #D5DEE8">日時</th>
+<th scope="col" style="width: 160px; padding: 0 8px; font-weight: 400; border-bottom: 1px solid #D5DEE8">操作</th>
+<th scope="col" style="padding: 0 8px; font-weight: 400; border-bottom: 1px solid #D5DEE8">対象</th>
+<th scope="col" style="width: 280px; padding: 0 0 0 8px; font-weight: 400; border-bottom: 1px solid #D5DEE8">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 40px">
+<td style="padding: 0 8px 0 0; color: #566475; border-bottom: 1px solid #D5DEE8">01</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">ログイン</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0 0 0 8px; color: #15803D; border-bottom: 1px solid #D5DEE8"><span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5l3 3 6-7"></path></svg>成功</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0 8px 0 0; color: #566475; border-bottom: 1px solid #D5DEE8">02</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">追加</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">サンプルサービス</td>
+<td style="padding: 0 0 0 8px; color: #15803D; border-bottom: 1px solid #D5DEE8"><span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5l3 3 6-7"></path></svg>成功</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0 8px 0 0; color: #566475; border-bottom: 1px solid #D5DEE8">03</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">変更</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">サンプルWi-Fi</td>
+<td style="padding: 0 0 0 8px; color: #15803D; border-bottom: 1px solid #D5DEE8"><span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5l3 3 6-7"></path></svg>成功</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0 8px 0 0; color: #566475; border-bottom: 1px solid #D5DEE8">04</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">ログイン</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0 0 0 8px; color: #DC2626; border-bottom: 1px solid #D5DEE8"><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 16px; text-align: center; font-weight: 600">!</span>失敗（3回目・待機5秒）</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0 8px 0 0; color: #566475; border-bottom: 1px solid #D5DEE8">05</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">削除</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">サンプル旧メモ</td>
+<td style="padding: 0 0 0 8px; color: #15803D; border-bottom: 1px solid #D5DEE8"><span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5l3 3 6-7"></path></svg>成功</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0 8px 0 0; color: #566475; border-bottom: 1px solid #D5DEE8">06</td>
+<td style="padding: 0 8px; color: #566475; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">復元</td>
+<td style="padding: 0 8px; border-bottom: 1px solid #D5DEE8">サンプル旧メモ</td>
+<td style="padding: 0 0 0 8px; color: #15803D; border-bottom: 1px solid #D5DEE8"><span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5l3 3 6-7"></path></svg>成功</span></td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 0; max-width: 600px; color: #566475">この履歴は改ざん不能な監査証跡ではありません</p>
+</main>
+</div>
+</div>
+</body>
+</html>

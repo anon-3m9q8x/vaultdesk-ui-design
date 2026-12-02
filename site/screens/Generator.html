@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>パスワード生成・診断</title>
+<style>
+body{margin:0}
+a{color:#355A80}a:hover{color:#172435}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #F8FAFC; color: #172435; font-family: 'Segoe UI','Noto Sans JP','Yu Gothic UI',system-ui,sans-serif; font-size: 13px; line-height: 1.4">
+<header style="height: 40px; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #D5DEE8; background: #FFFFFF">
+<span style="font-weight: 600">VaultDesk</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.2em; color: #566475">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M4 12L12 4"></path></svg>
+OFFLINE</span>
+</header>
+<div style="display: flex; flex-grow: 1; min-height: 0">
+<nav aria-label="ワークスペース" style="width: 240px; box-sizing: border-box; flex-shrink: 0; padding: 16px; background: #EAF0F6; border-right: 1px solid #D5DEE8; display: flex; flex-direction: column; gap: 2px">
+<a href="#" style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid #172435; border-radius: 6px; color: #172435; text-decoration: none; margin-bottom: 14px; box-sizing: border-box">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>
+新規登録</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">すべて</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">お気に入り</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">ピン留め</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">最近使用</a>
+<a href="#" aria-current="page" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none; background: #FFFFFF; font-weight: 600">診断</a>
+<div style="margin-top: 22px; padding: 0 8px; height: 32px; display: flex; align-items: center; color: #566475">フォルダ</div>
+<a href="#" style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 4l4 4-4 4"></path></svg>
+サンプルフォルダA</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+サンプルフォルダB</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px 0 32px; border-radius: 6px; color: #172435; text-decoration: none">サンプルサブフォルダ</a>
+<div style="flex-grow: 1"></div>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">ゴミ箱</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">設定</a>
+</nav>
+<main style="flex-grow: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 48px">
+<section aria-labelledby="gen-h" style="display: flex; flex-direction: column; gap: 16px; max-width: 600px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 id="gen-h" style="margin: 0; font-size: 13px; font-weight: 600">(01) パスワード生成</h1>
+<span style="color: #566475">OSのCSPRNGを使用</span>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; align-items: center; gap: 24px; height: 36px">
+<legend style="padding: 0; float: left; width: 96px; color: #566475">モード</legend>
+<label style="display: flex; align-items: center; gap: 8px; font-weight: 600"><input type="radio" name="mode" checked style="margin: 0; accent-color: #355A80">文字条件</label>
+<label style="display: flex; align-items: center; gap: 8px"><input type="radio" name="mode" style="margin: 0; accent-color: #355A80">パスフレーズ</label>
+</fieldset>
+<div style="display: flex; align-items: center; gap: 16px">
+<label for="gen-len" style="width: 96px; flex-shrink: 0; color: #566475">長さ</label>
+<input id="gen-len" type="number" min="12" max="128" value="24" style="width: 80px; height: 36px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5DEE8; border-radius: 6px; background: #FFFFFF; color: #172435; font: inherit">
+<span style="color: #566475">文字（設定範囲 12〜128）</span>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; align-items: flex-start">
+<legend style="padding: 0; float: left; width: 112px; color: #566475; line-height: 32px">文字種</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; flex-grow: 1">
+<label style="height: 32px; display: flex; align-items: center; gap: 8px"><input type="checkbox" checked style="margin: 0; accent-color: #355A80">大文字</label>
+<label style="height: 32px; display: flex; align-items: center; gap: 8px"><input type="checkbox" checked style="margin: 0; accent-color: #355A80">小文字</label>
+<label style="height: 32px; display: flex; align-items: center; gap: 8px"><input type="checkbox" checked style="margin: 0; accent-color: #355A80">数字</label>
+<label style="height: 32px; display: flex; align-items: center; gap: 8px"><input type="checkbox" checked style="margin: 0; accent-color: #355A80">記号</label>
+<label style="height: 32px; display: flex; align-items: center; gap: 8px"><input type="checkbox" style="margin: 0; accent-color: #355A80">類似文字を除外</label>
+</div>
+</fieldset>
+<div style="height: 56px; box-sizing: border-box; display: flex; align-items: center; padding: 0 16px; border: 1px dashed #D5DEE8; border-radius: 6px; background: #FFFFFF; color: #566475">[生成結果はここに表示]</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" style="height: 32px; padding: 0 16px; border: 1px solid #172435; border-radius: 6px; background: #172435; color: #FFFFFF; font: inherit; cursor: pointer">この値を使う</button>
+<button type="button" style="height: 32px; padding: 0 16px; border: 1px solid #D5DEE8; border-radius: 6px; background: #FFFFFF; color: #172435; font: inherit; cursor: pointer">再生成</button>
+<span style="margin-left: auto; color: #566475">生成履歴は保存しません</span>
+</div>
+</section>
+<section aria-labelledby="diag-h" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="diag-h" style="margin: 0; font-size: 13px; font-weight: 600">(02) 診断</h2>
+<span style="color: #566475">保管庫内のみで判定</span>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left">
+<thead>
+<tr style="height: 40px; color: #566475">
+<th scope="col" style="width: 64px; padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">番号</th>
+<th scope="col" style="padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">項目</th>
+<th scope="col" style="width: 160px; padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">件数</th>
+<th scope="col" style="width: 200px; padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">状態</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">01</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">強度が弱い</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #DC2626; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5l6 10.5H2z"></path><path d="M8 6.5v3M8 11.2v.3"></path></svg>要対応</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">02</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">使い回し</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #15803D; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.5 8.2l1.8 1.8 3.2-3.6"></path></svg>問題なし</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">03</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">推測容易</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #566475"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke-dasharray="2 2"></circle></svg>未診断</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">04</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">連続文字</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #566475"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke-dasharray="2 2"></circle></svg>未診断</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">05</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">有効期限切れ</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #566475"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke-dasharray="2 2"></circle></svg>未診断</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">06</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">バックアップ状況</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #566475"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke-dasharray="2 2"></circle></svg>未診断</span></td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 8px 0 0; max-width: 600px; color: #566475">漏洩確認APIは使用しません。実際の流出をリアルタイムに判定することはできません。</p>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>バックアップ・復元・キー管理</title>
+<style>
+body{margin:0}
+a{color:#355A80}a:hover{color:#172435}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #F8FAFC; color: #172435; font-family: 'Segoe UI','Noto Sans JP','Yu Gothic UI',system-ui,sans-serif; font-size: 13px; line-height: 1.4">
+<header style="height: 40px; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #D5DEE8; background: #FFFFFF">
+<span style="font-weight: 600">VaultDesk</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.2em; color: #566475">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M4 12L12 4"></path></svg>
+OFFLINE</span>
+</header>
+<div style="display: flex; flex-grow: 1; min-height: 0">
+<nav aria-label="ワークスペース" style="width: 240px; box-sizing: border-box; flex-shrink: 0; padding: 16px; background: #EAF0F6; border-right: 1px solid #D5DEE8; display: flex; flex-direction: column; gap: 2px">
+<a href="#" style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid #172435; border-radius: 6px; color: #172435; text-decoration: none; margin-bottom: 14px; box-sizing: border-box">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>
+新規登録</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">すべて</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">お気に入り</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">ピン留め</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">最近使用</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">診断</a>
+<div style="margin-top: 22px; padding: 0 8px; height: 32px; display: flex; align-items: center; color: #566475">フォルダ</div>
+<a href="#" style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 4l4 4-4 4"></path></svg>
+サンプルフォルダA</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+サンプルフォルダB</a>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px 0 32px; border-radius: 6px; color: #172435; text-decoration: none">サンプルサブフォルダ</a>
+<div style="flex-grow: 1"></div>
+<a href="#" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none">ゴミ箱</a>
+<a href="#" aria-current="page" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 6px; color: #172435; text-decoration: none; background: #FFFFFF; font-weight: 600">設定</a>
+</nav>
+<main style="flex-grow: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 48px">
+<div role="alert" style="min-height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 1px solid #DC2626; border-radius: 6px; background: #FFFFFF">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#DC2626" stroke-width="1.5" aria-hidden="true" style="flex-shrink: 0"><path d="M8 2.5l6 10.5H2z"></path><path d="M8 6.5v3M8 11.2v.3"></path></svg>
+<span style="font-weight: 600; color: #DC2626">警告</span>
+<span>外付け媒体が未接続です。バックアップは未実施です。最終成功：[日時]</span>
+<span style="margin-left: auto; color: #566475">接続時に自動で再実行します</span>
+</div>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<section aria-labelledby="bk-h" style="flex: 3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 id="bk-h" style="margin: 0; font-size: 13px; font-weight: 600">(01) バックアップ世代</h1>
+<span style="color: #566475">暗号化ファイル・保持 10 世代</span>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left">
+<thead>
+<tr style="height: 40px; color: #566475">
+<th scope="col" style="width: 64px; padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">世代</th>
+<th scope="col" style="padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">作成日時</th>
+<th scope="col" style="padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">保存先</th>
+<th scope="col" style="width: 180px; padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">検証</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">10</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">外付けSSD</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #15803D"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.5 8.2l1.8 1.8 3.2-3.6"></path></svg>整合性確認済み</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">09</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">外付けSSD</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #15803D"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.5 8.2l1.8 1.8 3.2-3.6"></path></svg>整合性確認済み</span></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; color: #566475; border-bottom: 1px solid #D5DEE8">08</td>
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">[日時]</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">外付けSSD</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #15803D"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.5 8.2l1.8 1.8 3.2-3.6"></path></svg>整合性確認済み</span></td>
+</tr>
+<tr style="height: 40px; color: #566475">
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">07</td>
+<td colspan="3" style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+</tr>
+<tr style="height: 40px; color: #566475">
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">06</td>
+<td colspan="3" style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+</tr>
+<tr style="height: 40px; color: #566475">
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">05</td>
+<td colspan="3" style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+</tr>
+<tr style="height: 40px; color: #566475">
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">04</td>
+<td colspan="3" style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+</tr>
+<tr style="height: 40px; color: #566475">
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">03</td>
+<td colspan="3" style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+</tr>
+<tr style="height: 40px; color: #566475">
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">02</td>
+<td colspan="3" style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+</tr>
+<tr style="height: 40px; color: #566475">
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8">01</td>
+<td colspan="3" style="padding: 0; border-bottom: 1px solid #D5DEE8">—</td>
+</tr>
+</tbody>
+</table>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 16px">
+<button type="button" style="height: 32px; padding: 0 16px; border: 1px solid #172435; border-radius: 6px; background: #172435; color: #FFFFFF; font: inherit; cursor: pointer">今すぐバックアップ</button>
+<button type="button" style="height: 32px; padding: 0 16px; border: 1px solid #D5DEE8; border-radius: 6px; background: #FFFFFF; color: #172435; font: inherit; cursor: pointer">復元…</button>
+<span style="margin-left: auto; color: #566475">復元には再認証が必要です</span>
+</div>
+</section>
+<section aria-labelledby="key-h" style="flex: 2 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="key-h" style="margin: 0; font-size: 13px; font-weight: 600">(02) キー管理</h2>
+<span style="color: #566475">操作ごとに再認証</span>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left">
+<thead>
+<tr style="height: 40px; color: #566475">
+<th scope="col" style="padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">種別</th>
+<th scope="col" style="padding: 0; font-weight: 400; border-bottom: 1px solid #D5DEE8">状態</th>
+<th scope="col" style="width: 88px; padding: 0; font-weight: 400; text-align: right; border-bottom: 1px solid #D5DEE8">操作</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 40px">
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">主キー</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #15803D"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.5 8.2l1.8 1.8 3.2-3.6"></path></svg>登録済み</span></td>
+<td style="padding: 0; text-align: right; border-bottom: 1px solid #D5DEE8"><a href="#">無効化</a></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">予備キー</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #15803D"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.5 8.2l1.8 1.8 3.2-3.6"></path></svg>登録済み</span></td>
+<td style="padding: 0; text-align: right; border-bottom: 1px solid #D5DEE8"><a href="#">無効化</a></td>
+</tr>
+<tr style="height: 40px">
+<td style="padding: 0; font-weight: 600; border-bottom: 1px solid #D5DEE8">復旧キー</td>
+<td style="padding: 0; border-bottom: 1px solid #D5DEE8"><span style="display: inline-flex; align-items: center; gap: 8px; color: #566475"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6" rx="1"></rect><path d="M5.5 7V5a2.5 2.5 0 015 0v2"></path></svg>オフライン保管</span></td>
+<td style="padding: 0; text-align: right; border-bottom: 1px solid #D5DEE8"><a href="#">再発行</a></td>
+</tr>
+</tbody>
+</table>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: #566475">
+<li style="display: flex; gap: 8px; align-items: flex-start; color: #172435"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#DC2626" stroke-width="1.5" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M8 2.5l6 10.5H2z"></path><path d="M8 6.5v3M8 11.2v.3"></path></svg>両方の物理キーを紛失した場合は復号できません</li>
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 7.5v3M8 5.2v.3"></path></svg>変更前のバックアップ・スマホ複製は旧鍵で解錠できる場合があります</li>
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 7.5v3M8 5.2v.3"></path></svg>主キー・予備キー・復旧キーは分離して保管してください</li>
+</ul>
+</section>
+</div>
+</main>
+</div>
+</div>
+</body>
+</html>
