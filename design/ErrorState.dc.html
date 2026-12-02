@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>VaultDesk 保管庫エラー</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#355A80}a:hover{color:#172435}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #F8FAFC; color: #172435; font-family: 'Segoe UI','Noto Sans JP','Yu Gothic UI',system-ui,sans-serif; font-size: 13px; line-height: 1.4">
+<header style="height: 40px; flex-shrink: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D5DEE8; background: #FFFFFF">
+<span style="font-weight: 600">VaultDesk</span>
+<div style="display: flex; align-items: center; gap: 20px">
+<span style="color: #566475">自動ロックまで 00:60</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.2em; color: #566475">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"></circle><path d="M4 12L12 4"></path></svg>
+OFFLINE</span>
+</div>
+</header>
+<div style="flex-grow: 1; display: flex; min-height: 0">
+<nav aria-label="ワークスペース" style="width: 240px; flex-shrink: 0; box-sizing: border-box; padding: 16px; background: #EAF0F6; border-right: 1px solid #D5DEE8; display: flex; flex-direction: column; gap: 24px">
+<button type="button" aria-disabled="true" style="height: 32px; border: 1px solid #D5DEE8; border-radius: 6px; background: transparent; color: #566475; font: inherit; cursor: not-allowed">＋ 新規登録（書き込み停止中）</button>
+<div style="display: flex; flex-direction: column">
+<a href="Main.dc.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">すべて</a>
+<a href="#fav" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">お気に入り</a>
+<a href="#pin" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">ピン留め</a>
+<a href="#recent" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">最近使用</a>
+<a href="Generator.dc.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">診断</a>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="height: 28px; padding: 0 8px; display: flex; align-items: center; color: #566475">フォルダ</span>
+<a href="#fa" style="height: 32px; padding: 0 8px; display: flex; align-items: center; gap: 6px; color: #172435; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"></path></svg>サンプルフォルダA</a>
+<a href="#fa1" style="height: 32px; padding: 0 8px 0 30px; display: flex; align-items: center; color: #172435; text-decoration: none">サブフォルダ1</a>
+<a href="#fb" style="height: 32px; padding: 0 8px; display: flex; align-items: center; gap: 6px; color: #172435; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"></path></svg>サンプルフォルダB</a>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; border-top: 1px solid #D5DEE8; padding-top: 8px">
+<a href="#trash" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">ゴミ箱</a>
+<a href="Backup.dc.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; color: #172435; text-decoration: none">設定</a>
+<a href="Unlock.dc.html" style="height: 32px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; color: #172435; text-decoration: none"><span>今すぐロック</span><span style="color: #566475">Ctrl+L</span></a>
+</div>
+</nav>
+<main style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
+<div role="alert" style="flex-grow: 1; box-sizing: border-box; padding: 48px 40px">
+<div style="max-width: 600px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#DC2626" stroke-width="1.5"><path d="M8 2.5l6 10.5H2L8 2.5z"></path><path d="M8 6.5v3.5M8 11.5v.5"></path></svg>
+<span style="font-weight: 600">保管庫の整合性を確認できませんでした</span>
+</div>
+<p style="margin: 0">データの破損を検出したため、書き込みを停止しました。機密値は表示していません。</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<caption style="text-align: left; padding: 0 0 8px; color: #566475">復旧手順</caption>
+<tbody>
+<tr style="height: 40px">
+<td style="width: 48px; color: #566475; border-top: 1px solid #D5DEE8; border-bottom: 1px solid #D5DEE8">01</td>
+<td style="border-top: 1px solid #D5DEE8; border-bottom: 1px solid #D5DEE8">外付けUSB・SSDを接続する</td>
+</tr>
+<tr style="height: 40px">
+<td style="width: 48px; color: #566475; border-bottom: 1px solid #D5DEE8">02</td>
+<td style="border-bottom: 1px solid #D5DEE8">最新の正常な世代を選ぶ</td>
+</tr>
+<tr style="height: 40px">
+<td style="width: 48px; color: #566475; border-bottom: 1px solid #D5DEE8">03</td>
+<td style="border-bottom: 1px solid #D5DEE8">再認証して復元を確定する</td>
+</tr>
+</tbody>
+</table>
+<div style="display: flex; gap: 8px">
+<a href="Backup.dc.html" style="height: 32px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border: 1px solid #172435; border-radius: 6px; background: #172435; color: #FFFFFF; font-weight: 600; text-decoration: none">バックアップから復元</a>
+<a href="Unlock.dc.html" style="height: 32px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border: 1px solid #D5DEE8; border-radius: 6px; background: #FFFFFF; color: #172435; text-decoration: none">ロックして終了</a>
+</div>
+<p style="margin: 0; color: #566475">現在のデータは復元の確定まで保全されます</p>
+</div>
+</div>
+<div style="height: 40px; flex-shrink: 0; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #D5DEE8; color: #566475">
+<span>一覧・詳細は復元が完了するまで表示しません</span>
+<span style="color: #DC2626">! 書き込み停止中</span>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

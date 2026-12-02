@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>VaultDesk 新規登録（貸金庫室）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#172435}a:hover{color:#1F5A4A}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #F1ECE0; color: #172435; font-family: 'Segoe UI','Yu Gothic UI','Noto Sans JP',system-ui,sans-serif; font-size: 13px; line-height: 1.5">
+<header style="height: 40px; flex-shrink: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: #E6DFCF; border-bottom: 1px solid rgba(23,36,53,.18)">
+<span style="font-family: 'Yu Mincho','YuMincho','Hiragino Mincho ProN','Noto Serif JP',Georgia,serif; font-weight: 600; font-size: 15px">VaultDesk</span>
+<div style="display: flex; align-items: center; gap: 20px">
+<span style="color: #4E5868">自動ロックまで 00:60</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.2em; color: #4E5868"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"></circle><path d="M4 12L12 4"></path></svg>OFFLINE</span>
+</div>
+</header>
+<div style="flex-grow: 1; display: flex; min-height: 0">
+<nav aria-label="ワークスペース" style="width: 240px; flex-shrink: 0; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 24px; color: #F1ECE0; background: radial-gradient(900px 600px at 15% 0%, #2B7460 0%, rgba(43,116,96,0) 60%), radial-gradient(700px 500px at 100% 100%, #123A30 0%, rgba(18,58,48,0) 70%), #1F5A4A">
+<a href="KinkoNew.dc.html" aria-current="page" style="height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid #C8962E; border-radius: 4px; background: #F1ECE0; color: #172435; font-weight: 600; text-decoration: none; box-shadow: 0 2px 0 #174438">＋ 新規登録</a>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="KinkoMain.dc.html" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0"><span>すべて</span><span style="margin-left: auto; opacity: .85">6</span></a>
+<a href="#fav" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0">お気に入り</a>
+<a href="#pin" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0">ピン留め</a>
+<a href="#recent" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0">最近使用</a>
+<a href="KinkoGenerator.dc.html" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0">診断</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="height: 28px; padding: 0 10px; display: flex; align-items: center; color: #E2C275">フォルダ</span>
+<a href="#f1" style="height: 34px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border-radius: 4px; text-decoration: none; color: #F1ECE0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"></path></svg>サンプルフォルダA</a>
+<a href="#f2" style="height: 34px; padding: 0 10px 0 32px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0">サブフォルダ1</a>
+<a href="#f3" style="height: 34px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border-radius: 4px; text-decoration: none; color: #F1ECE0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"></path></svg>サンプルフォルダB</a>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 12px; background: linear-gradient(#174438,#174438) top / 100% 3px no-repeat">
+<a href="KinkoTrash.dc.html" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0"><span>ゴミ箱</span><span style="margin-left: auto; opacity: .85">7日間保持</span></a>
+<a href="KinkoBackup.dc.html" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0">設定</a>
+<a href="KinkoUnlock.dc.html" style="height: 34px; padding: 0 10px; display: flex; align-items: center; border-radius: 4px; text-decoration: none; color: #F1ECE0"><span>今すぐロック</span><span style="margin-left: auto; opacity: .85">Ctrl+L</span></a>
+</div>
+</nav>
+<main style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; background: radial-gradient(800px 500px at 80% 0%, #FBF7EC 0%, rgba(251,247,236,0) 70%), #F1ECE0">
+<div style="height: 150px; flex-shrink: 0; box-sizing: border-box; padding: 24px 32px; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(23,36,53,.18)">
+<h1 style="margin: 0; font-family: 'Yu Mincho','YuMincho','Hiragino Mincho ProN','Noto Serif JP',Georgia,serif; font-size: 64px; font-weight: 600; line-height: 1">新規登録</h1>
+<span style="color: #4E5868">保存時に暗号化します</span>
+</div>
+<div style="flex-grow: 1; min-height: 0; box-sizing: border-box; padding: 28px 32px; display: flex; gap: 40px">
+<div style="width: 280px; flex-shrink: 0; display: flex; flex-direction: column">
+<span style="height: 28px; color: #4E5868">テンプレート</span>
+<div role="radiogroup" aria-label="テンプレート" style="display: flex; flex-direction: column; border-top: 1px solid rgba(23,36,53,.18)">
+<button type="button" role="radio" aria-checked="true" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: #C8962E; color: #172435; font: inherit; font-weight: 600; cursor: pointer">Web・メール</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">カード</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">金融</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">Wi-Fi</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">API・クラウド</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">ライセンス</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">秘密の質問</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">サーバー</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">機密メモ</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; padding: 0 12px; text-align: left; border: 0; border-bottom: 1px solid rgba(23,36,53,.18); background: transparent; color: #172435; font: inherit; cursor: pointer">カスタム</button>
+</div>
+</div>
+<form style="flex-grow: 1; min-width: 0; display: flex; gap: 32px">
+<div style="flex-grow: 1; min-width: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; row-gap: 10px; align-content: start">
+<label for="nw-name" style="height: 40px; display: flex; align-items: center; font-weight: 600">名称 <span style="color: #B5412B; margin-left: 4px">※</span></label>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<input id="nw-name" type="text" aria-invalid="true" aria-describedby="nw-name-err" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 2px solid #B5412B; border-radius: 4px; background: #FBF7EC; color: #172435; font: inherit">
+<span id="nw-name-err" style="color: #B5412B; font-weight: 600">! 名称を入力してください</span>
+</div>
+<label for="nw-url" style="height: 40px; display: flex; align-items: center">URL</label>
+<input id="nw-url" type="url" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; background: #FBF7EC; color: #172435; font: inherit">
+<label for="nw-id" style="height: 40px; display: flex; align-items: center">ID</label>
+<input id="nw-id" type="text" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; background: #FBF7EC; color: #172435; font: inherit">
+<label for="nw-mail" style="height: 40px; display: flex; align-items: center">メールアドレス</label>
+<input id="nw-mail" type="email" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; background: #FBF7EC; color: #172435; font: inherit">
+<label for="nw-pw" style="height: 40px; display: flex; align-items: center">パスワード</label>
+<div style="display: flex; gap: 8px">
+<input id="nw-pw" type="password" autocomplete="new-password" style="flex-grow: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; background: #FBF7EC; color: #172435; font: inherit">
+<a href="KinkoGenerator.dc.html" style="height: 40px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; color: #172435; text-decoration: none">生成</a>
+</div>
+<label for="nw-folder" style="height: 40px; display: flex; align-items: center">フォルダ</label>
+<select id="nw-folder" style="height: 40px; box-sizing: border-box; padding: 0 8px; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; background: #FBF7EC; color: #172435; font: inherit"><option>サンプルフォルダA / サブフォルダ1</option><option>サンプルフォルダA</option><option>サンプルフォルダB</option></select>
+<label for="nw-tag" style="height: 40px; display: flex; align-items: center">タグ</label>
+<div style="height: 40px; box-sizing: border-box; padding: 0 6px; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; background: #FBF7EC">
+<span style="height: 26px; padding: 0 6px 0 10px; display: flex; align-items: center; gap: 4px; border-radius: 13px; background: #E6DFCF">personal<button type="button" aria-label="タグ personal を外す" style="width: 20px; height: 20px; border: 0; border-radius: 50%; background: transparent; color: #4E5868; font: inherit; cursor: pointer">×</button></span>
+<input id="nw-tag" type="text" style="flex-grow: 1; min-width: 0; height: 32px; border: 0; background: transparent; color: #172435; font: inherit">
+</div>
+<label for="nw-memo" style="height: 40px; display: flex; align-items: center">メモ</label>
+<textarea id="nw-memo" style="height: 64px; box-sizing: border-box; padding: 8px 12px; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; background: #FBF7EC; color: #172435; font: inherit; resize: none"></textarea>
+<span></span>
+<a href="#custom" style="height: 28px; display: flex; align-items: center">＋ カスタムフィールドを追加</a>
+<span></span>
+<div style="margin-top: 8px; display: flex; gap: 12px">
+<a href="KinkoMain.dc.html" style="height: 40px; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center; border: 1px solid rgba(23,36,53,.3); border-radius: 4px; color: #172435; text-decoration: none">キャンセル</a>
+<button type="submit" style="height: 40px; padding: 0 24px; border: 0; border-radius: 4px; background: #172435; color: #F1ECE0; font: inherit; font-weight: 600; cursor: pointer">暗号化して保存</button>
+</div>
+</div>
+<div style="width: 140px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px">
+<span style="position: relative; width: 88px; height: 124px; box-sizing: border-box; border-radius: 8px 8px 14px 14px; background: linear-gradient(160deg,#E2C275,#C8962E 60%,#A97A1F); box-shadow: inset 0 0 0 2px rgba(23,36,53,.25), inset 0 0 0 5px rgba(226,194,117,.55), 0 4px 0 rgba(23,36,53,.18); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; font-family: 'Yu Mincho','YuMincho','Hiragino Mincho ProN','Noto Serif JP',Georgia,serif; font-weight: 700; font-size: 44px; line-height: 1; color: #172435">
+<span style="position: absolute; top: 11px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #F1ECE0; box-shadow: inset 0 2px 0 rgba(23,36,53,.4)"></span>
+<span style="position: absolute; top: -10px; left: 50%; width: 3px; height: 30px; margin-left: 4px; border-radius: 2px; background: #B5412B; transform: rotate(24deg); transform-origin: bottom center"></span>07</span>
+<span style="color: #4E5868">新しい番号札</span>
+</div>
+</form>
+</div>
+</main>
+</div>
+<svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0; pointer-events: none; opacity: .10; mix-blend-mode: multiply"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#g)"></rect></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
