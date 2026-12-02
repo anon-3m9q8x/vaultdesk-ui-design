@@ -20,6 +20,7 @@ main{padding:40px 20px 64px}
 h2{margin:0 0 4px;font-size:28px;font-weight:600}
 section+section{margin-top:56px}
 .note{margin:0 0 16px;color:var(--sub);font-size:13px}
+h3{margin:28px 0 8px;font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.05em}
 ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 li a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;padding:8px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 li a:hover{background:var(--paper2)}
@@ -34,27 +35,51 @@ footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--sub);font-
 <header><div class="wrap">
 <div class="top"><b class="serif">VaultDesk</b><span class="off">OFFLINE</span></div>
 <h1 class="serif">画面一覧</h1>
-<p class="meta">UIデザイン · 案2 貸金庫室（採用） 14画面 · 案1 ミニマル 14画面</p>
+<p class="meta">UIデザイン · 案2 貸金庫室（採用） 24画面 · 案1 ミニマル 14画面</p>
 </div></header>
 <main><div class="wrap">
 <section><h2 class="serif">案2 貸金庫室（採用）</h2>
 <p class="note">PCは1440×900、スマホは390×844の固定サイズです。小さい画面では横にスクロールします。</p>
+<h3>初期設定・認証</h3>
 <ul>
-<li><a href="screens/KinkoUnlock.html"><span class="n">01</span><span class="t">ロック解除</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoMain.html"><span class="n">02</span><span class="t">保管庫</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoEmpty.html"><span class="n">03</span><span class="t">検索0件</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoMobileUnlock.html"><span class="n">04</span><span class="t">スマホ ロック解除</span><span class="k">スマホ · 390×844</span></a></li>
-<li><a href="screens/KinkoMobileList.html"><span class="n">05</span><span class="t">スマホ 一覧</span><span class="k">スマホ · 390×844</span></a></li>
-<li><a href="screens/KinkoReauth.html"><span class="n">06</span><span class="t">再認証</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoCopied.html"><span class="n">07</span><span class="t">コピー後トースト</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoDeleteConfirm.html"><span class="n">08</span><span class="t">削除確認</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoMobileDetail.html"><span class="n">09</span><span class="t">スマホ 詳細</span><span class="k">スマホ · 390×844</span></a></li>
-<li><a href="screens/KinkoGenerator.html"><span class="n">10</span><span class="t">生成・診断</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoBackup.html"><span class="n">11</span><span class="t">バックアップ・キー管理</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoSetup1.html"><span class="n">01</span><span class="t">初期設定 01 保管庫を作成</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoSetup2.html"><span class="n">02</span><span class="t">初期設定 02 物理キーを登録</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoSetup3.html"><span class="n">03</span><span class="t">初期設定 03 復旧キーを保管</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoUnlock.html"><span class="n">04</span><span class="t">ロック解除</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoReauth.html"><span class="n">05</span><span class="t">再認証</span><span class="k">PC · 1440×900</span></a></li>
+</ul>
+<h3>保管庫・項目</h3>
+<ul>
+<li><a href="screens/KinkoMain.html"><span class="n">06</span><span class="t">保管庫</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoEmpty.html"><span class="n">07</span><span class="t">検索0件</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoNew.html"><span class="n">08</span><span class="t">新規登録</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoEdit.html"><span class="n">09</span><span class="t">編集（保存前確認）</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoCopied.html"><span class="n">10</span><span class="t">コピー後トースト</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoDeleteConfirm.html"><span class="n">11</span><span class="t">削除確認</span><span class="k">PC · 1440×900</span></a></li>
 <li><a href="screens/KinkoTrash.html"><span class="n">12</span><span class="t">ゴミ箱</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoAuditLog.html"><span class="n">13</span><span class="t">操作履歴</span><span class="k">PC · 1440×900</span></a></li>
-<li><a href="screens/KinkoError.html"><span class="n">14</span><span class="t">書き込み停止中</span><span class="k">PC · 1440×900</span></a></li>
-</ul></section>
+</ul>
+<h3>ツール・設定</h3>
+<ul>
+<li><a href="screens/KinkoGenerator.html"><span class="n">13</span><span class="t">生成・診断</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoBackup.html"><span class="n">14</span><span class="t">バックアップ・キー管理</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoImport.html"><span class="n">15</span><span class="t">インポート</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoExport.html"><span class="n">16</span><span class="t">エクスポート</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoSettings.html"><span class="n">17</span><span class="t">設定</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoAuditLog.html"><span class="n">18</span><span class="t">操作履歴</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoError.html"><span class="n">19</span><span class="t">書き込み停止中</span><span class="k">PC · 1440×900</span></a></li>
+</ul>
+<h3>スマホ（閲覧・コピー専用）</h3>
+<ul>
+<li><a href="screens/KinkoMobileUnlock.html"><span class="n">20</span><span class="t">スマホ ロック解除</span><span class="k">スマホ · 390×844</span></a></li>
+<li><a href="screens/KinkoMobileList.html"><span class="n">21</span><span class="t">スマホ 一覧</span><span class="k">スマホ · 390×844</span></a></li>
+<li><a href="screens/KinkoMobileDetail.html"><span class="n">22</span><span class="t">スマホ 詳細</span><span class="k">スマホ · 390×844</span></a></li>
+</ul>
+<h3>ダークテーマ</h3>
+<ul>
+<li><a href="screens/KinkoMainDark.html"><span class="n">23</span><span class="t">保管庫（ダーク）</span><span class="k">PC · 1440×900</span></a></li>
+<li><a href="screens/KinkoMobileDetailDark.html"><span class="n">24</span><span class="t">スマホ 詳細（ダーク）</span><span class="k">スマホ · 390×844</span></a></li>
+</ul>
+</section>
 <section><h2 class="serif">案1 ミニマル（不採用・参考）</h2>
 <ul>
 <li><a href="screens/Main.html"><span class="n">01</span><span class="t">PC 保管庫（3カラム）</span><span class="k">PC · 1440×900</span></a></li>

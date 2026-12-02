@@ -3,7 +3,7 @@
 パスワード管理ソフト「VaultDesk」（Windows＋スマホ、完全オフライン）の画面デザインモックです。アプリ本体ではありません。データはすべてダミーです。
 
 - `site/index.html` — 画面一覧
-- `site/screens/Kinko*.html` — 案2 貸金庫室（採用）14画面
+- `site/screens/Kinko*.html` — 案2 貸金庫室（採用）24画面
 - `site/screens/*.html`（Kinko以外）— 案1 ミニマル（参考）14画面
 - `render.yaml` — Render の静的サイト設定
 
