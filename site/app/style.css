@@ -232,6 +232,8 @@ h3.sec{font-weight:600;font-size:13px;margin:20px 0 8px;color:var(--sub)}
   .detail{position:fixed;z-index:300;inset:48px 0 0 0;border-left:0;display:none}
   .detail.open{display:flex}
   .back-btn{display:inline-flex}
+  .has-demo-bar .sidebar{top:74px}
+  .has-demo-bar .detail{top:74px}
   .page-head{min-height:0;padding:16px 20px}
   .big-num{font-size:72px}
   .page-title{font-size:40px}

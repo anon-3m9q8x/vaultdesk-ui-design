@@ -574,6 +574,7 @@
       ${o.progress ? '<div class="progress" aria-hidden="true"><span style="width:100%"></span></div>' : ''}
       <div class="btns">${(o.actions || []).map((a, i) => `<button type="button" class="btn-link" data-toast-act="${i}">${VD.esc(a.label)}</button>`).join('')}<button type="button" class="btn-link" data-toast-close>閉じる</button></div>`;
     region.appendChild(el);
+    while (region.children.length > 3) region.firstElementChild.remove(); // 積み重ねは最大3件
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-toast-act]'); if (b) { const a = o.actions[+b.dataset.toastAct]; a && a.run && a.run(); }
       if (e.target.closest('[data-toast-close]')) VD.toast.close(id);
