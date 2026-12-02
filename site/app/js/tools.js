@@ -6,12 +6,12 @@
 
   /* ---------- 共通部品 ---------- */
   const head = (title, note, crumb) => `
-    <div class="page-head">
+    <div class="page-head" style="flex-shrink:0">
       <div>${crumb ? `<div class="crumbs"><a href="#" data-act="t-go" data-name="settings">設定</a> / ${esc(crumb)}</div>` : ''}<h1 class="page-title">${esc(title)}</h1></div>
       ${note ? `<div class="sub">${esc(note)}</div>` : ''}
     </div>`;
   const headNum = (num, unit, note, crumb) => `
-    <div class="page-head">
+    <div class="page-head" style="flex-shrink:0">
       <div>${crumb ? `<div class="crumbs"><a href="#" data-act="t-go" data-name="settings">設定</a> / ${esc(crumb)}</div>` : ''}
       <div class="left"><span class="big-num">${esc(num)}</span><span style="padding-bottom:6px">${esc(unit)}</span></div></div>
       ${note ? `<div class="sub">${esc(note)}</div>` : ''}
@@ -21,7 +21,7 @@
     const on = n === cur;
     return `<button type="button" data-act="t-go" data-name="${n}"${on ? ' aria-current="page"' : ''} style="display:flex;align-items:center;min-height:40px;padding:0 12px;border:0;border-left:3px solid ${on ? 'var(--brass)' : 'transparent'};border-radius:0 4px 4px 0;background:${on ? 'var(--surface)' : 'transparent'};font-weight:${on ? 600 : 400};text-align:left;cursor:pointer">${esc(l)}</button>`;
   }).join('')}</nav>`;
-  const withSubnav = (cur, inner) => `<div class="page-body"><div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start">${subnav(cur)}<div style="flex:1 1 520px;min-width:0">${inner}</div></div></div>`;
+  const withSubnav = (cur, inner) => `<div class="page-body" style="flex-shrink:0"><div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start">${subnav(cur)}<div style="flex:1 1 520px;min-width:0">${inner}</div></div></div>`;
   const meter = (level) => {
     const cls = level <= 1 ? ' bad' : level >= 3 ? ' good' : '';
     return `<div class="meter${cls}" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<span class="${i <= level ? 'on' : ''}"></span>`).join('')}</div>`;
@@ -131,7 +131,7 @@
         <div class="field"><label for="t-gen-exclude">除外する文字</label><input class="input" id="t-gen-exclude" data-on-input="t-gen-excl" value="${esc(g.exclude)}" autocomplete="off" spellcheck="false"></div>`;
     return {
       head: head('パスワード生成', '生成履歴は保存しません'),
-      body: `<div class="page-body"><div class="cols">
+      body: `<div class="page-body" style="flex-shrink:0"><div class="cols">
         <div>
           <div class="seg" role="radiogroup" aria-label="生成方式" style="margin-bottom:20px">
             <button type="button" role="radio" aria-checked="${g.mode === 'chars'}" data-act="t-gen-mode" data-mode="chars">文字条件</button>
@@ -212,8 +212,8 @@
     }).join('');
     return {
       head: headNum(problems, '件 / 要対応の診断項目', '保管庫内のデータだけで判定します'),
-      body: `<div class="page-body" style="padding-left:0;padding-right:0">
-        <div class="scroll-x"><table class="ledger"><caption class="sr-only">診断結果</caption>
+      body: `<div class="page-body" style="flex-shrink:0;padding-left:0;padding-right:0">
+        <div class="scroll-x" style="position:relative"><table class="ledger"><caption class="sr-only">診断結果</caption>
           <thead><tr><th scope="col" style="width:76px">番号</th><th scope="col">項目</th><th scope="col">件数</th><th scope="col">状態</th></tr></thead>
           <tbody>${body}</tbody></table></div>
         <div style="padding:20px 32px 0" class="stack">
@@ -277,8 +277,8 @@
       ? `<div class="alert" role="alert"><span>! 外付け媒体が未接続です。バックアップは未実施です。最終成功：${esc(v.lastBackupAt ? VD.fmtDate(v.lastBackupAt) : 'なし')}</span><span style="font-weight:400">接続時に自動で再実行します</span></div>`
       : `<div class="notice">外付け媒体（デモ）に接続しています。変更を確定するたびに自動でバックアップします。通常時は取り外すことを推奨します。最終成功：${esc(v.lastBackupAt ? VD.fmtDate(v.lastBackupAt) : 'なし')}</div>`;
     const gens = bks.length
-      ? bks.map((b, i) => `<tr><td><span class="tag">${VD.pad2(bks.length - i)}</span></td><td>${esc(VD.fmtDate(b.at))}</td><td class="hide-sm">${b.count}件 · 保管庫の世代 ${b.gen}</td>
-          <td>${b.verified ? okMark('整合性確認済み') : warnMark('未検証')}</td>
+      ? bks.map((b, i) => `<tr><td><span class="tag">${VD.pad2(bks.length - i)}</span></td><td style="white-space:nowrap">${esc(VD.fmtDate(b.at))}</td><td class="hide-sm" style="white-space:nowrap">${b.count}件 · 保管庫の世代 ${b.gen}</td>
+          <td><span style="white-space:nowrap">${b.verified ? okMark('整合性確認済み') : warnMark('未検証')}</span></td>
           <td class="num"><button type="button" class="btn btn-sm" data-act="t-bk-restore" data-i="${i}"${v.media ? '' : ' disabled'}>この世代に復元</button></td></tr>`).join('')
       : '<tr><td colspan="5" class="sub">まだバックアップはありません。</td></tr>';
     const active = VD.keys.active();
@@ -296,23 +296,23 @@
       ${alert}
       <div class="setting" style="border-bottom:0"><div><span class="label" id="t-media-l">外付け媒体を接続（デモ）</span><span class="sub">実機では外付けUSB・SSDを接続します</span></div>
         <div style="display:flex;align-items:center;gap:12px"><button type="button" class="switch" role="switch" aria-checked="${!!v.media}" aria-labelledby="t-media-l" data-act="t-bk-media"><span></span></button><span>${v.media ? '接続中' : '未接続'}</span></div></div>
-      <div class="cols" style="margin-top:8px">
+      <div style="margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px">
         <section>
           <div class="row-between" style="margin-bottom:12px"><div style="display:flex;align-items:flex-end;gap:10px"><span class="unit-num" style="font-size:96px">${VD.backup.keep}</span><span style="padding-bottom:8px"><strong>世代を保持</strong><br><span class="sub">世代ごとに認証付き暗号化</span></span></div>
             <button type="button" class="btn btn-primary" data-act="t-bk-run">今すぐバックアップ</button></div>
-          <div class="scroll-x"><table class="ledger compact"><caption class="sr-only">バックアップ世代</caption>
+          <div class="scroll-x" style="position:relative"><table class="ledger compact"><caption class="sr-only">バックアップ世代</caption>
             <thead><tr><th scope="col">世代</th><th scope="col">作成日時</th><th scope="col" class="hide-sm">内容</th><th scope="col">検証</th><th scope="col" class="num"><span class="sr-only">操作</span></th></tr></thead>
             <tbody>${gens}</tbody></table></div>
           <p class="sub">復元には再認証が必要です。成功した後にのみ古い世代を削除します。</p>
         </section>
         <section>
           <h2 class="sec">キー管理</h2>
-          <div class="stack">${keyCards}
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">${keyCards}
             <div class="card" style="display:flex;align-items:center;gap:16px">
               <span aria-hidden="true" style="position:relative;width:44px;height:32px;flex-shrink:0;border-radius:3px;background:var(--bg-hi);box-shadow:inset 0 0 0 1px var(--line-strong)"><span style="position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--red-bg)"></span></span>
-              <div style="flex:1"><div style="font-weight:600">復旧キー</div><div class="sub">オフライン保管 · キーの追加・無効化のたびに再発行されます</div></div></div>
+              <div style="flex:1"><div style="font-weight:600">復旧キー</div><div class="sub">オフライン保管 · キーの追加・無効化のときも再発行されます</div></div></div>
           </div>
-          <div class="btns" style="margin-top:12px"><button type="button" class="btn" data-act="t-key-add">${VD.icon('plus')}予備キーを追加</button></div>
+          <div class="btns" style="margin-top:12px"><button type="button" class="btn" data-act="t-key-add">${VD.icon('plus')}予備キーを追加</button><button type="button" class="btn" data-act="t-rk-reissue">${VD.icon('refresh')}復旧キーを再発行</button></div>
           <ul class="sub" style="margin:16px 0 0;padding-left:18px">
             <li>両方の物理キーを紛失した場合は復号できません</li>
             <li>変更前のバックアップ・スマホ複製は旧鍵で解錠できる場合があります</li>
@@ -380,6 +380,20 @@
     await VD.save();
     VD.render();
     showRecoveryKey(res.recoveryKey, `${res.key.name}を登録し、暗号鍵を更新しました`);
+  };
+
+  VD.actions['t-rk-reissue'] = async () => {
+    const tok = await VD.reauth({ op: 'rk-reissue', label: '復旧キーを再発行' });
+    if (!VD.useToken(tok, null, 'rk-reissue')) return;
+    const ok = await confirmBox({ title: '復旧キーを再発行しますか', ok: '再発行する',
+      lines: ['今の復旧キーは使えなくなります。暗号鍵も更新します。', '古いバックアップ・複製は旧鍵と古い復旧キーで開ける場合があります。'] });
+    if (!ok) return;
+    const rk = await VD.crypto.reissueRecoveryKey();
+    if (!rk) { VD.toast({ title: '再発行できませんでした', kind: 'warn', duration: 5000 }); return; }
+    VD.audit('鍵管理', '復旧キーを再発行');
+    await VD.save();
+    VD.render();
+    showRecoveryKey(rk, '復旧キーを再発行し、暗号鍵を更新しました');
   };
 
   /* ========== 5. インポート ========== */
@@ -452,7 +466,7 @@
     const preview = st.rows ? `
       <h2 class="sec" style="margin-top:28px">プレビュー</h2>
       <p class="sub" style="margin:0 0 8px">${esc(st.fileName)} · 読み込み ${st.rows.length}件 · 取り込み対象 ${nSel}件</p>
-      <div class="scroll-x" style="margin:0 -32px"><table class="ledger compact"><caption class="sr-only">取り込む項目</caption>
+      <div class="scroll-x" style="position:relative;margin:0 -32px"><table class="ledger compact"><caption class="sr-only">取り込む項目</caption>
         <thead><tr><th scope="col"><label class="check" style="min-height:0"><input type="checkbox" data-on-change="t-imp-all"${nSel && nSel === st.rows.filter((r) => r.status === 'new').length ? ' checked' : ''}><span class="sr-only">新規の項目をすべて選択</span></label></th>
           <th scope="col">名称</th><th scope="col" class="hide-sm">URL</th><th scope="col" class="hide-sm">ID</th><th scope="col">判定</th></tr></thead>
         <tbody>${st.rows.slice(0, 500).map((r, i) => `<tr${r.sel ? ' style="background:var(--surface)"' : ''}>
@@ -613,7 +627,7 @@
     const inner = `
       <div class="tabs" role="tablist" aria-label="操作の種類">${AUDIT_TABS.map(([k, l]) => `<button type="button" role="tab" id="t-audit-tab-${k}" aria-selected="${tab === k}" aria-controls="t-audit-panel" data-act="t-audit-tab" data-k="${k}">${l}</button>`).join('')}</div>
       <div id="t-audit-panel" role="tabpanel" aria-labelledby="t-audit-tab-${tab}">
-        <div class="scroll-x" style="margin:0 -32px"><table class="ledger compact"><caption class="sr-only">操作履歴</caption>
+        <div class="scroll-x" style="position:relative;margin:0 -32px"><table class="ledger compact"><caption class="sr-only">操作履歴</caption>
           <thead><tr><th scope="col">番号</th><th scope="col">日時</th><th scope="col">操作</th><th scope="col" class="hide-sm">対象</th><th scope="col">結果</th></tr></thead>
           <tbody>${rows.length ? rows.slice(0, 500).map((e, i) => `<tr${fail(e) ? ' style="background:var(--surface)"' : ''}>
             <td class="serif" style="font-size:18px;font-weight:600">${VD.pad2(i + 1)}</td><td>${esc(VD.fmtDate(e.at))}</td><td>${esc(e.type)}</td><td class="hide-sm">${esc(e.target || '—')}</td>

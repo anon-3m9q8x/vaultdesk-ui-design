@@ -329,6 +329,19 @@
       await encryptData(dekKey);
       return { key, recoveryKey: rk };
     },
+    /* 復旧キーだけを再発行する（要：解錠中）。DEKも更新し、古い復旧キーを使えなくする */
+    async reissueRecoveryKey() {
+      if (!pwBits) return null;
+      const raw = crypto.getRandomValues(new Uint8Array(32));
+      dekKey = await importDek(raw);
+      VD._setup = { dekRaw: raw };
+      VD.vault.slots = [];
+      for (const k of VD.keys.active()) VD.vault.slots.push(await buildSlot('normal', k, pwBits, raw));
+      const rk = await VD.crypto.issueRecoveryKey();
+      VD.crypto.finishSetup();
+      await encryptData(dekKey);
+      return rk;
+    },
     /* 暗号化ファイル（.vaultdesk）の作成・読込：ファイル用パスワードで独立に暗号化 */
     async exportFile(obj, password) {
       const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -579,7 +592,8 @@
       const b = e.target.closest('[data-toast-act]'); if (b) { const a = o.actions[+b.dataset.toastAct]; a && a.run && a.run(); }
       if (e.target.closest('[data-toast-close]')) VD.toast.close(id);
     });
-    if (o.duration) setTimeout(() => VD.toast.close(id), o.duration);
+    const dur = o.duration != null ? o.duration : o.progress ? 0 : o.kind === 'warn' ? 8000 : 4000; // 進行表示つき以外は自動で閉じる
+    if (dur) setTimeout(() => VD.toast.close(id), dur);
     return {
       id, el,
       set(big, ratio, text) { const bg = el.querySelector('[data-big]'); if (bg && big != null) bg.textContent = big; const p = el.querySelector('.progress span'); if (p && ratio != null) p.style.width = Math.max(0, ratio * 100) + '%'; if (text) { const s = el.querySelector('.sub'); if (s) s.textContent = text; } },
